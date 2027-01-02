@@ -1,0 +1,582 @@
+// Language Detection Admin Panel Styles
+// Follows the Rewind, Pick'em, and Bump Flarum 2.1 admin design: native ExtensionPage
+// segmented pill tabs and bordered SettingsSection cards with logical properties for RTL
+// and full light/dark theme support.
+
+@ld-admin-radius: 8px;
+@ld-admin-radius-sm: 6px;
+@ld-admin-transition: 150ms;
+
+@ld-info-color: #3b82f6;
+@ld-warning-color: #d97706;
+@ld-success-color: #1f7a45;
+@ld-danger-color: #b3261e;
+
+.huseyinfiliz-language-detection-Page {
+  // Native Flarum 2.1 ExtensionPage segmented pill tabs
+  .ExtensionPage-tabs {
+    .Tabs-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: @ld-admin-radius;
+      background: var(--control-bg);
+      overflow-x: visible;
+
+      > .Button.Tabs-tab {
+        border: 0;
+        border-bottom: 0;
+        border-radius: @ld-admin-radius-sm;
+        padding: 8px 16px;
+        background: transparent;
+        color: var(--muted-color);
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: none;
+        transition:
+          background @ld-admin-transition ease,
+          color @ld-admin-transition ease;
+
+        &:hover {
+          color: var(--text-color);
+          background: var(--body-bg);
+        }
+
+        &[active] {
+          color: var(--primary-color);
+          --button-color: var(--primary-color);
+          --link-color: var(--primary-color);
+          background: var(--body-bg);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+          font-weight: 700;
+        }
+      }
+    }
+
+    .Tabs-divider {
+      display: none;
+    }
+
+    .Tabs-content {
+      padding-top: 0;
+    }
+
+    .Tabs-badge {
+      background: var(--control-bg);
+      color: var(--control-color);
+    }
+
+    .Tabs-tab[active] .Tabs-badge {
+      background: var(--control-bg);
+      color: var(--primary-color);
+    }
+  }
+
+  // Bordered SettingsSection cards
+  .ExtensionPage-settings {
+    padding: 0 0 16px;
+
+    .AdminPage-settingsForm--sectioned > .Form-body,
+    .LanguageDetection-sections {
+      --gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+
+      > .SettingsSection,
+      > .SettingsSection:first-child {
+        width: 100%;
+        max-width: none;
+        --settings-section-body-max-width: none;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--control-bg);
+        border-radius: @ld-admin-radius;
+        background: var(--body-bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      > .Form-controls {
+        position: static;
+        border-top: 0;
+        padding: 4px 0 0;
+        margin-top: 0;
+        background: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-self: flex-start;
+      }
+    }
+
+    .SettingsSection {
+      &-header {
+        max-width: none;
+      }
+
+      &-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      &-icon {
+        color: var(--primary-color);
+      }
+
+      &-body {
+        max-width: none;
+
+        .Form-group {
+          max-width: 640px;
+          margin-bottom: 0;
+        }
+
+        .helpText {
+          word-break: break-word;
+        }
+      }
+    }
+  }
+
+  .LanguageDetection-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+
+  .LanguageDetection-windows {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: @ld-admin-radius;
+    background: var(--control-bg);
+
+    .Button {
+      border: 0;
+      border-radius: @ld-admin-radius-sm;
+      padding: 6px 14px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--muted-color);
+      font-size: 13px;
+      font-weight: 600;
+      transition:
+        background @ld-admin-transition ease,
+        color @ld-admin-transition ease;
+
+      &:hover:not(:disabled) {
+        color: var(--text-color);
+        background: var(--body-bg);
+      }
+
+      &.active {
+        background: var(--body-bg);
+        color: var(--primary-color);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        font-weight: 700;
+      }
+    }
+  }
+
+  .LanguageDetection-loading {
+    padding: 32px 0;
+    text-align: center;
+  }
+
+  // Callout notice inside Detection settings
+  .LanguageDetection-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 640px;
+    padding: 12px 14px;
+    border-radius: @ld-admin-radius-sm;
+    border: 1px solid fade(@ld-info-color, 22%);
+    border-inline-start: 3px solid @ld-info-color;
+    background: fade(@ld-info-color, 8%);
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1.5;
+
+    .icon {
+      margin-top: 2px;
+      color: @ld-info-color;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    &--warning {
+      border-color: fade(@ld-warning-color, 28%);
+      border-inline-start-color: @ld-warning-color;
+      background: fade(@ld-warning-color, 10%);
+
+      .icon {
+        color: @ld-warning-color;
+      }
+    }
+  }
+
+  // Summary cards
+  // ----------------------------------------------------------------------------------------------
+
+  .LanguageDetection-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .LanguageDetection-card {
+    background: var(--body-bg);
+    border: 1px solid var(--control-bg);
+    border-radius: @ld-admin-radius;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .LanguageDetection-card--clickable {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      box-shadow @ld-admin-transition ease,
+      border-color @ld-admin-transition ease;
+
+    &:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    &:focus-visible {
+      border-color: var(--primary-color);
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .LanguageDetection-card-value {
+    color: var(--heading-color);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .LanguageDetection-card-share {
+    margin-inline-start: 6px;
+    color: var(--muted-color);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .LanguageDetection-card-label {
+    margin-top: 4px;
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .LanguageDetection-card-help {
+    margin-top: 4px;
+    color: var(--muted-color);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  // Data tables
+  // ----------------------------------------------------------------------------------------------
+
+  .CardList {
+    // The name column takes the slack and every column after it is an equal share. `--grid-tail` is
+    // the count of those later columns rather than the total, because `repeat()` takes an integer.
+    --grid-tail: 3;
+
+    &.CardList--cols-3 {
+      --grid-tail: 2;
+    }
+
+    &.CardList--cols-4 {
+      --grid-tail: 3;
+    }
+  }
+
+  .CardList-header,
+  .CardList-row {
+    display: grid;
+    grid-template-columns: 2fr repeat(var(--grid-tail, 3), 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+  }
+
+  .CardList-header {
+    border-bottom: 1px solid var(--control-bg);
+    color: var(--muted-color);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .CardList-row {
+    border-radius: @ld-admin-radius-sm;
+
+    &:nth-child(odd) {
+      background: var(--body-bg-shaded);
+    }
+  }
+
+  .CardList-number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .LanguageDetection-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  .LanguageDetection-native,
+  .LanguageDetection-variants {
+    color: var(--muted-color);
+    font-size: 12px;
+  }
+
+  .LanguageDetection-variants {
+    flex-basis: 100%;
+  }
+
+  .LanguageDetection-code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--control-bg);
+    color: var(--muted-color);
+    font-size: 11px;
+  }
+
+  .LanguageDetection-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .LanguageDetection-status--served {
+    color: @ld-success-color;
+    background: fade(@ld-success-color, 12%);
+  }
+
+  .LanguageDetection-status--unserved {
+    color: @ld-danger-color;
+    background: fade(@ld-danger-color, 12%);
+  }
+
+  .LanguageDetection-pack code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--control-bg);
+    font-size: 12px;
+  }
+
+  .LanguageDetection-noPack {
+    color: var(--muted-color);
+    font-size: 12px;
+  }
+
+  // Trend chart
+  // ----------------------------------------------------------------------------------------------
+
+  .LanguageDetection-chart {
+    margin-top: 4px;
+  }
+
+  .LanguageDetection-chart-svg {
+    display: block;
+    width: 100%;
+    height: 160px;
+  }
+
+  .LanguageDetection-chart-track {
+    fill: var(--control-bg);
+  }
+
+  .LanguageDetection-chart-bar {
+    fill: var(--primary-color);
+  }
+
+  .LanguageDetection-chart-column:hover .LanguageDetection-chart-track {
+    fill: var(--control-bg-shaded);
+  }
+
+  .LanguageDetection-chart-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    color: var(--muted-color);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Empty and failed states
+  // ----------------------------------------------------------------------------------------------
+
+  .LanguageDetection-empty {
+    padding: 40px 24px;
+    color: var(--muted-color);
+    text-align: center;
+
+    .icon {
+      font-size: 42px;
+      opacity: 0.4;
+    }
+
+    p {
+      margin: 12px 0 0;
+    }
+  }
+
+  // Cleanup section
+  // ----------------------------------------------------------------------------------------------
+
+  .LanguageDetection-cleanup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    .helpText {
+      margin: 0;
+    }
+  }
+
+  .LanguageDetection-cleanup-failed {
+    color: @ld-danger-color;
+  }
+
+  // Responsive layout
+  // ----------------------------------------------------------------------------------------------
+
+  @media @phone {
+    .ExtensionPage-tabs {
+      .Tabs-nav {
+        display: flex;
+        width: 100%;
+
+        > .Button.Tabs-tab {
+          flex: 1 1 auto;
+          justify-content: center;
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+      }
+    }
+
+    .ExtensionPage-settings {
+      .AdminPage-settingsForm--sectioned > .Form-body,
+      .LanguageDetection-sections {
+        > .SettingsSection,
+        > .SettingsSection:first-child {
+          padding: 16px;
+        }
+      }
+    }
+
+    .LanguageDetection-toolbar {
+      justify-content: stretch;
+    }
+
+    .LanguageDetection-windows {
+      display: flex;
+      width: 100%;
+
+      .Button {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    .CardList-header {
+      display: none;
+    }
+
+    .CardList-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 12px;
+    }
+
+    .CardList-row > [data-label] {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+
+      &::before {
+        content: attr(data-label);
+        color: var(--muted-color);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+    }
+
+    .CardList-number {
+      text-align: start;
+    }
+
+    .LanguageDetection-name {
+      display: block;
+    }
+  }
+}
+
+[data-theme^='dark'] .huseyinfiliz-language-detection-Page {
+  .LanguageDetection-status--served {
+    color: #4ade80;
+    background: fade(#4ade80, 14%);
+  }
+
+  .LanguageDetection-status--unserved {
+    color: #f87171;
+    background: fade(#f87171, 14%);
+  }
+
+  .LanguageDetection-cleanup-failed {
+    color: #f87171;
+  }
+
+  .LanguageDetection-callout {
+    border-color: fade(#60a5fa, 28%);
+    border-inline-start-color: #60a5fa;
+    background: fade(#60a5fa, 12%);
+
+    .icon {
+      color: #60a5fa;
+    }
+
+    &--warning {
+      border-color: fade(#fbbf24, 30%);
+      border-inline-start-color: #fbbf24;
+      background: fade(#fbbf24, 12%);
+
+      .icon {
+        color: #fbbf24;
+      }
+    }
+  }
+}
